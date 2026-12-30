@@ -1,0 +1,44 @@
+{
+  "title": "Formal Rust Single-Allocation Tree Borrows Aliasing Semantics in Lean 4",
+  "upload_type": "software",
+  "description": "Self-contained Lean 4 (v4.36.0, Mathlib fc4f59e5, 9 P1 module files; zero sorry outside Challenge.lean, zero native_decide, zero custom axioms, zero proof warnings) formalizing a single-allocation Rust borrowing fragment inspired by Tree Borrows (Villani, Hostert, Dreyer, Jung, PLDI 2025, doi:10.1145/3735592). Certifies five sealed declarations in Challenge.lean / Solution.lean / comparator.json: Disabled absorption (tb_disabled_is_absorbing, zero axioms), well-formedness preservation (tb_step_preserves_well_formed), disjoint active split_at_mut soundness (split_at_mut_ub_free_and_disjoint), disjoint swap soundness (swap_disjoint_sound), and four formal BugInjection aliasing/bounds UB disproofs (disabledAccess, frozenWrite, protectorViolation, outOfBounds). Includes NonVacuity.lean (with UnsafeCell interior-mutability witness), Replay.lean (512 build-time shared inputs), and a compiled Rust 1.94 differential harness (672 cases + lifetime-soundness compile-fail test).",
+  "creators": [
+    {
+      "name": "Kocupyr, Romain",
+      "orcid": "0009-0004-3798-8232"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "Rust",
+    "Tree Borrows",
+    "aliasing",
+    "MIR semantics",
+    "formal verification",
+    "bug injection"
+  ],
+  "version": "v1.0.0",
+  "related_identifiers": [
+    {
+      "scheme": "doi",
+      "identifier": "10.1145/3735592",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/google/anneal",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/proofs-rs/lean-miri",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

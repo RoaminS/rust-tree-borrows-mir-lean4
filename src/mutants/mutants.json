@@ -1,0 +1,25 @@
+{
+  "schema": "vc02-tree-borrows-mutants/v1",
+  "mutants": [
+    {
+      "id": "m1_overlapping_mut_alias",
+      "description": "Two sibling reservations overlap at offset zero. Writing via t1 disables t2 and the write via t2 fails before t1 is reused.",
+      "expected_ub": "disabledAccess"
+    },
+    {
+      "id": "m2_write_through_frozen",
+      "description": "Write through a Frozen shared-reference tag (created from &T without UnsafeCell) triggers Tree Borrows Frozen-write UB.",
+      "expected_ub": "frozenWrite"
+    },
+    {
+      "id": "m3_protector_violation",
+      "description": "Foreign write from parent tag while child tag carries an active function-call Protector triggers Tree Borrows Protector UB.",
+      "expected_ub": "protectorViolation"
+    },
+    {
+      "id": "m4_oob_nonnull_cursor",
+      "description": "Offset 4 on a 3-element NonNull allocation triggers out-of-bounds UB.",
+      "expected_ub": "outOfBounds"
+    }
+  ]
+}

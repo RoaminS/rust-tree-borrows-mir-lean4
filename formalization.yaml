@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formal Rust Single-Allocation Tree Borrows Aliasing Semantics in Lean 4"
+  description: >-
+    Self-contained Lean 4 (v4.36.0, Mathlib fc4f59e5, 9 P1 module files; zero sorry outside
+    Challenge.lean, zero native_decide, zero custom axioms, zero proof warnings) formalizing a
+    single-allocation Rust borrowing fragment inspired by Tree Borrows (Villani, Hostert,
+    Dreyer, Jung, PLDI 2025, doi:10.1145/3735592). Certifies five sealed declarations in
+    Challenge.lean / Solution.lean / comparator.json: Disabled absorption
+    (tb_disabled_is_absorbing, zero axioms), well-formedness preservation
+    (tb_step_preserves_well_formed), disjoint active split_at_mut soundness
+    (split_at_mut_ub_free_and_disjoint), disjoint swap soundness (swap_disjoint_sound), and four
+    formal BugInjection aliasing/bounds UB disproofs (disabledAccess, frozenWrite,
+    protectorViolation, outOfBounds). Includes NonVacuity.lean (with UnsafeCell
+    interior-mutability witness), Replay.lean (512 build-time shared inputs), and a compiled
+    Rust 1.94 differential harness (672 cases + lifetime-soundness compile-fail test).
+  authors:
+    - "Romain Kocupyr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Romain Kocupyr"
+
+classification:
+  arxiv: ["cs.PL", "cs.LO"]
+  msc2020: ["68Q60", "68N15"]
+
+sources:
+  - title: "Tree Borrows"
+    authors: ["Neven Villani", "Johannes Hostert", "Derek Dreyer", "Ralf Jung"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://doi.org/10.1145/3735592"
+    note: >-
+      PLDI 2025 paper defining Tree Borrows aliasing semantics for Rust (sealed comments in
+      Challenge.lean/Model.lean mislabel the venue as POPL'25; TRUST.md records the exact PLDI
+      2025 reference).
+  - title: "Anneal: Formal verification for Rust programs in Lean 4"
+    authors: ["Google Anneal Authors"]
+    type: "software"
+    relationship: "background"
+    identifier: "https://github.com/google/anneal"
+    note: >-
+      Industrial Rust MIR verifier in Lean 4 adopting Tree Borrows and differential testing
+      against rustc/Miri.
+
+related_formalizations:
+  - id: "https://github.com/google/anneal"
+    relationship: "independent"
+    note: >-
+      Rust MIR verifier in Lean 4 with Tree Borrows and lean-miri refinement.
+  - id: "https://github.com/proofs-rs/lean-miri"
+    relationship: "independent"
+    note: >-
+      Lean 4 port of Rust's Miri undefined-behavior interpreter.
+  - id: "https://github.com/AeneasVerif/aeneas"
+    relationship: "independent"
+    note: >-
+      Functional translation toolchain from safe Rust (Charon MIR) to Lean 4.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "independent"
+    note: >-
+      Whole-binary Lean 4 verification and BugInjection methodology.
+  - id: "https://arxiv.org/abs/2505.23135"
+    relationship: "independent"
+    note: >-
+      Verina benchmark for verified code generation in Lean 4.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Multi-agent Lean 4 verification and differential-testing workflow"
+      models:
+        - "OpenAI GPT-6.3 Astra (high)"
+        - "Google Gemini 4 Neon (xhigh)"
+  tool_setup: >-
+    Self-contained Lean 4 v4.36.0 / Mathlib fc4f59e5 proof development, cold build and
+    comparator verification (audit/lean_audit_result.json: 189.50 s, 0/0/0; remote Colab
+    comparator fell back to unsandboxed execution pending bubblewrap sandboxed verification on
+    Palomar Registry CI), two independent read-only automated review passes directed by Romain
+    Kocupyr (no external human peer review), and standalone C11/Rust differential checks in
+    deliverable/differential_check.py.
+
+review:
+  status: "self-assessed"
+
+scope:
+  summary: >-
+    Certifies all five sealed declarations in RustTreeBorrows (Challenge.lean / Solution.lean /
+    comparator.json) in Lean 4 v4.36.0 (Mathlib fc4f59e5) using exclusively Lean's standard
+    axioms [propext, Classical.choice, Quot.sound] (tb_disabled_is_absorbing uses zero axioms).
+    Challenge.lean intentionally contains five sorry placeholders as the comparator audit
+    surface; all eight non-Challenge Lean modules compile with zero sorry, zero native_decide,
+    zero custom axioms, and zero proof warnings. RustTreeBorrows/NonVacuity.lean provides
+    witnesses including an interior-mutability Frozen write, RustTreeBorrows/Replay.lean replays
+    512 shared inputs at build time, and TRUST.md explicitly states that compiled Rust
+    refinement and full Miri equivalence remain outside the formal proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+type: software
+title: "Formal Rust Single-Allocation Tree Borrows Aliasing Semantics in Lean 4"
+authors:
+  - family-names: "Kocupyr"
+    given-names: "Romain"
+    orcid: "https://orcid.org/0009-0004-3798-8232"
+version: "v1.0.0"
+date-released: "2026-12-30"
+license: "Apache-2.0"
+repository-code: "https://github.com/RoaminS/rust-tree-borrows-mir-lean4"
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "Rust"
+  - "Tree Borrows"
+  - "aliasing"
+  - "MIR semantics"
+  - "formal verification"
+  - "bug injection"

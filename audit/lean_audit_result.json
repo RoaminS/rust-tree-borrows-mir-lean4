@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "lake_build_rc": 0,
+  "audit_check_rc": 0,
+  "comparator_rc": 0,
+  "comparator_sandbox": "unsandboxed_fallback_no_bwrap",
+  "bad_axioms": {},
+  "forbidden_hits": [],
+  "axioms_by_theorem": {
+    "RustTreeBorrows.tb_step_preserves_well_formed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RustTreeBorrows.split_at_mut_ub_free_and_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RustTreeBorrows.swap_disjoint_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RustTreeBorrows.bug_injection_all_four_disproved": [
+      "propext"
+    ],
+    "RustTreeBorrows.tb_disabled_is_absorbing": []
+  },
+  "cold_build_elapsed_seconds": 189.5
+}

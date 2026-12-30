@@ -1,5 +1,7 @@
 # A Lean allocation model for Rust borrowing
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25813933.svg)](https://doi.org/10.5281/zenodo.25813933)
+
 Each tag has one permission per u32 offset. An access walks the node list,
 classifies the accessing tag relative to each node and either returns the
 updated state or reports the first error. This is a small MIR-inspired
